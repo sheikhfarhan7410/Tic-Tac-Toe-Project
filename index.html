@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="header-tag">&lt;ARCADE&gt;</div>
+      <h1 class="title">TIC<span class="accent">·</span>TAC<span class="accent">·</span>TOE</h1>
+      <div class="header-tag">&lt;/ARCADE&gt;</div>
+    </header>
+
+    <!-- Score board -->
+    <section class="scoreboard" aria-label="Score">
+      <div class="score-block">
+        <span class="score-label">PLAYER X</span>
+        <span class="score-value" id="score-x">00</span>
+      </div>
+      <div class="score-divider">VS</div>
+      <div class="score-block">
+        <span class="score-label" id="o-label">PLAYER O</span>
+        <span class="score-value" id="score-o">00</span>
+      </div>
+    </section>
+
+    <!-- Status line -->
+    <div class="status-bar" role="status" aria-live="polite">
+      <span class="status-cursor" aria-hidden="true">▶</span>
+      <span id="status-text">Player X's turn</span>
+    </div>
+
+    <!-- Game board -->
+    <section class="board-wrapper" aria-label="Game board">
+      <div class="board" id="board" role="grid">
+        <!-- 9 cells generated via JS, but scaffold here for no-JS fallback -->
+        <div class="cell" data-index="0" role="gridcell" tabindex="0" aria-label="Cell 1"></div>
+        <div class="cell" data-index="1" role="gridcell" tabindex="0" aria-label="Cell 2"></div>
+        <div class="cell" data-index="2" role="gridcell" tabindex="0" aria-label="Cell 3"></div>
+        <div class="cell" data-index="3" role="gridcell" tabindex="0" aria-label="Cell 4"></div>
+        <div class="cell" data-index="4" role="gridcell" tabindex="0" aria-label="Cell 5"></div>
+        <div class="cell" data-index="5" role="gridcell" tabindex="0" aria-label="Cell 6"></div>
+        <div class="cell" data-index="6" role="gridcell" tabindex="0" aria-label="Cell 7"></div>
+        <div class="cell" data-index="7" role="gridcell" tabindex="0" aria-label="Cell 8"></div>
+        <div class="cell" data-index="8" role="gridcell" tabindex="0" aria-label="Cell 9"></div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btn-restart">
+        <span class="btn-icon">↺</span> RESTART
+      </button>
+      <button class="btn btn-toggle" id="btn-mode">
+        <span class="btn-icon">⚙</span>
+        <span id="mode-label">VS AI</span>
+      </button>
+    </div>
+
+    <footer class="footer">
+      <span>COINS: ∞</span>
+      <span>INSERT TO PLAY</span>
+      <span>© 2025</span>
+    </footer>
+
+  </main>
+
+  <!-- Tiny Web Audio context for sound effects -->
+  <script src="game.js"></script>
+</body>
+</html>
